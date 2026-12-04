@@ -8,7 +8,7 @@ function log_llm($filename, $data)
 //    $dir = dirname($file);
 //    if (!is_dir($dir)) {        mkdir($dir, 0775, true);    }
 
-    $json = json_encode(  $data,  JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES    );
+    $json = json_encode(  $data,  JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR   );
 
     if ($json !== false) {
         file_put_contents(   $file,    $json . PHP_EOL,  FILE_APPEND | LOCK_EX );
