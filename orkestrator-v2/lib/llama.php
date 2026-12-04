@@ -43,7 +43,7 @@ function sendToLlama( $messages, $tools=array(), $params=array()   )
         }
 	if ($config['disable_thinking']){ $payload['chat_template_kwargs'] = ['enable_thinking' => false]; }
 
-         $jsonPayload = json_encode( $payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+         $jsonPayload = json_encode( $payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
 
          if ($jsonPayload === false) {
                throw new Exception('JSON encode error: ' . json_last_error_msg());
