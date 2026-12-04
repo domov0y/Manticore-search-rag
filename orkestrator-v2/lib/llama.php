@@ -43,13 +43,18 @@ function sendToLlama( $messages, $tools=array(), $params=array()   )
         }
 	if ($config['disable_thinking']){ $payload['chat_template_kwargs'] = ['enable_thinking' => false]; }
 
+         $jsonPayload = json_encode( $payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+
+         if ($jsonPayload === false) {
+               throw new Exception('JSON encode error: ' . json_last_error_msg());
+         }
 
         
         $ch = curl_init($config['api_url']);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            CURLOPT_POSTFIELDS => $jsonPayload,
             CURLOPT_HTTPHEADER => $query_headers,
             CURLOPT_TIMEOUT => $config['timeout'],
             CURLOPT_SSL_VERIFYPEER => false,
