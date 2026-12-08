@@ -8,12 +8,16 @@ if (PHP_OS_FAMILY === 'Windows')
     }
 }
 
+include("./lib/session.php");
 include("./config.php");
 
 include("./lib/http.php");
 include("./lib/llama.php");
 include("./lib/conversation.php");
 include("./lib/agent.php");
+include("./lib/skill.php");
+
+echo "Сессия: " . SESSION_KEY . "\n";
 
 include("./tools/datetime.php");
 include("./tools/searxng_search.php");
@@ -22,6 +26,7 @@ include("./tools/fetch_page.php");
 include("./tools/list_directory.php");
 include("./tools/read_file.php");
 include("./tools/run_agent.php");
+include("./tools/skill.php");
 //include("../tools/write_file.php");
 
 

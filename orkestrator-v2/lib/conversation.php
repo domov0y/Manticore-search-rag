@@ -3,16 +3,38 @@
 
 function log_llm($filename, $data)
 {
-    $file = SESSION_DIR . '/' . basename($filename) . ".jsonl";
-
-//    $dir = dirname($file);
-//    if (!is_dir($dir)) {        mkdir($dir, 0775, true);    }
+    $file = SESSION_DIR . DIRECTORY_SEPARATOR . basename($filename) . ".jsonl";
 
     $json = json_encode(  $data,  JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR   );
 
     if ($json !== false) {
         file_put_contents(   $file,    $json . PHP_EOL,  FILE_APPEND | LOCK_EX );
     }
+}
+
+function llm_tool_log($tool_name, $tool_args, $tool_answer, $tool_call_id, $started_at, $duration, $message_id = 0, $actor_id = 0)
+{
+    $file = SESSION_DIR . DIRECTORY_SEPARATOR . 'tool_calls.jsonl';
+    $dir = dirname($file);
+
+    $data = [
+        'timestamp' => date('c'),
+        'message_id' => $message_id,
+        'actor_id' => $actor_id,
+        'tool_call_id' => $tool_call_id,
+        'tool_name' => $tool_name,
+        'arguments' => $tool_args,
+        'answer' => $tool_answer,
+        'started_at' => date('c', (int) $started_at),
+        'duration_seconds' => $duration
+    ];
+
+    $json = json_encode(
+        $data,
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR
+    );
+
+    file_put_contents($file, $json . PHP_EOL, FILE_APPEND | LOCK_EX);
 }
 
 $tools = [];
@@ -29,7 +51,7 @@ function getTools()
 }
 
 /*---------------------------------------------------------------------------------------------------------------------*/
-function exec_tool($asktool)
+function exec_tool($asktool, $message_id = 0, $actor_id = 0)
 {
 //    print_r($asktool);
     global $tools;
@@ -45,6 +67,7 @@ function exec_tool($asktool)
       $tool_command = $tools[$tool_name]['command'];
       $tool_answer = call_user_func($tool_command, $tool_args);
       $duration=microtime(true) -$start_time;
+      llm_tool_log($tool_name, $tool_args, $tool_answer, $asktool['id'], $start_time, $duration, $message_id, $actor_id);
       echo "[DONE] {$tool_name} ({$duration} сек.)\n";
     }
     else
@@ -62,9 +85,10 @@ return $tmp;
 
 /*---------------------------------------------------------------------------------------------------------------------*/
 
-function  llm_conversation( $conversation, $tools=array(), $parameters=array() )
+function  llm_conversation( $conversation, $tools=array(), $parameters=array(), $actor_id = 0 )
 {
   $result = [ 'role' => 'assistant', 'content' => '' ];
+  $message_id = time();
 
    $disable_thinking=0;
 
@@ -74,18 +98,15 @@ function  llm_conversation( $conversation, $tools=array(), $parameters=array() )
     $response = sendToLlama( $conversation, $tools, $parameters );
 
     if (isset($response['choices'][0]['message']['tool_calls'])) {
-
-      $conversation[] = [
+       $conversation[] = [
         "role" => "assistant",
         "content" => null,
         "tool_calls" => $response['choices'][0]['message']['tool_calls']
       ];
 
-      log_llm( 'tools' , $conversation[ array_key_last($conversation) ] );
-      foreach ($response['choices'][0]['message']['tool_calls'] as $asktool) {
-        $conversation[] = exec_tool($asktool);
-        log_llm('tools', $conversation[ array_key_last($conversation) ] );
-      }
+       foreach ($response['choices'][0]['message']['tool_calls'] as $asktool) {
+         $conversation[] = exec_tool($asktool, $message_id, $actor_id);
+       }
     }
     else
     {
