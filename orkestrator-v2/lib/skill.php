@@ -63,23 +63,18 @@ function read_skill_tools(string $directory): array
     return array_values(array_unique($names));
 }
 
-function skill_tool_names(string $directory, ?array $requested_tools = null): array
+function skill_tool_names(string $directory): array
 {
     global $tools;
 
-    $always_available = array_values(array_unique(SKILL_ALWAYS_AVAILABLE_TOOLS));
     $skill_tools = read_skill_tools($directory);
+    $always = SKILL_ALWAYS_AVAILABLE_TOOLS;
 
-    // tools в вызове execute_skill сужает только список инструментов скилла.
-    // Постоянно доступные инструменты не могут быть отключены этим параметром.
-    if ($requested_tools !== null) {
-        $skill_tools = array_values(array_intersect($skill_tools, $requested_tools));
-    }
+    $allowed = array_unique(array_merge($always, $skill_tools));
 
-    $allowed = array_values(array_unique(array_merge($always_available, $skill_tools)));
-
-    // В описание LLM попадают только реально зарегистрированные инструменты.
-    return array_values(array_filter($allowed, static function (string $name) use ($tools): bool {
-        return isset($tools[$name]);
-    }));
+    // оставляем только реально зарегистрированные инструменты
+    return array_values(array_filter(
+        $allowed,
+        fn(string $name) => isset($tools[$name])
+    ));
 }
