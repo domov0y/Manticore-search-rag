@@ -53,11 +53,6 @@ $tools['execute_skill'] = [
                     'request' => [
                         'type' => 'string',
                         'description' => 'Задача, которую должен выполнить скилл'
-                    ],
-                    'tools' => [
-                        'type' => 'array',
-                        'items' => ['type' => 'string'],
-                        'description' => 'Дополнительное ограничение списка инструментов. Расширить tool.list нельзя.'
                     ]
                 ],
                 'required' => ['name', 'request']
@@ -132,7 +127,6 @@ function execute_skill(array $skill_params): string
 
     try {
         $instructions = read_skill_file($directory, 'skill.md', true);
-//        $requested_tools = isset($skill_params['tools']) && is_array($skill_params['tools']) ? $skill_params['tools'] : null;
         $tool_names = skill_tool_names($directory);
         $tool_descriptions = [];
         foreach ($tool_names as $tool_name) {
