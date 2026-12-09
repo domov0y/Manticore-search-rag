@@ -132,8 +132,8 @@ function execute_skill(array $skill_params): string
 
     try {
         $instructions = read_skill_file($directory, 'skill.md', true);
-        $requested_tools = isset($skill_params['tools']) && is_array($skill_params['tools']) ? $skill_params['tools'] : null;
-        $tool_names = skill_tool_names($directory, $requested_tools);
+//        $requested_tools = isset($skill_params['tools']) && is_array($skill_params['tools']) ? $skill_params['tools'] : null;
+        $tool_names = skill_tool_names($directory);
         $tool_descriptions = [];
         foreach ($tool_names as $tool_name) {
             $tool_descriptions[] = $tools[$tool_name]['description'];
