@@ -8,20 +8,20 @@ if (PHP_OS_FAMILY === 'Windows')
     }
 }
 
-include("../config.php");
+include(__DIR__ . '/../lib/session.php');
+include(__DIR__ . '/config.php');
 
-include("../lib/http.php");
-include("../lib/llama.php");
-include("../lib/conversation.php");
+include(__DIR__ . '/../lib/http.php');
+include(__DIR__ . '/../lib/llama.php');
+include(__DIR__ . '/../lib/conversation.php');
 
-include("../tools/datetime.php");
-include("../tools/searxng_search.php");
-include("../tools/fetch_page.php");
+include(__DIR__ . '/../tools/datetime.php');
+include(__DIR__ . '/../tools/searxng_search.php');
+include(__DIR__ . '/../tools/fetch_page.php');
 
 $my_tools=getTools();
 
 $params=    [
-        'api_url' => 'https://api.vsellm.ru/v1/chat/completions',
         'api_key' => openrouter_key,
         'model' => LLAMACPP_MODEL_NAME,
         'temperature' => 0.7,

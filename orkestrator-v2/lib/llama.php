@@ -12,6 +12,7 @@ function sendToLlama( $messages, $tools=array(), $params=array()   )
         'temperature' => 0.7,
         'max_tokens' => 512,
         'disable_thinking' => false,
+        'reasoning_effort' => LLM_REASONING_EFFORT,
         'api_url' => LLAMACPP_HOST . '/v1/chat/completions',
         'api_key' => null,
         'timeout' => 3000,
@@ -42,6 +43,7 @@ function sendToLlama( $messages, $tools=array(), $params=array()   )
            $payload['tool_choice'] = 'auto';
         }
 	if ($config['disable_thinking']){ $payload['chat_template_kwargs'] = ['enable_thinking' => false]; }
+	elseif (!empty($config['reasoning_effort'])){ $payload['reasoning_effort'] = $config['reasoning_effort']; }
 
          $jsonPayload = json_encode( $payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
 

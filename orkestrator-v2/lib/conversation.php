@@ -60,6 +60,11 @@ function exec_tool($asktool, $message_id = 0, $actor_id = 0)
 
     if (isset($tools[$tool_name]))
     {
+
+      if (isset($tools[$tool_name]['create_child_actor']) && $tools[$tool_name]['create_child_actor']=='y'){
+         $tool_args['child_actor_id']='subagent_'.$asktool['id'];
+      }
+
       echo "\n[TOOL] Выполняется: {$tool_name}\n";
       echo "[ARGS] " . json_encode( $tool_args, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n";
       $start_time=microtime(true);

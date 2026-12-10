@@ -1,6 +1,6 @@
 <?php 
 // lib/agent.php
-function llm_agent($system_prompt, $user_prompt, $tools = [], $params=[], $history = [] )
+function llm_agent($system_prompt, $user_prompt, $tools = [], $params=[], $history = [], $actor_id = 0 )
 {  
     
     $conversation = $history ;
@@ -20,7 +20,8 @@ function llm_agent($system_prompt, $user_prompt, $tools = [], $params=[], $histo
     return llm_conversation(
         $conversation,
         $tools,
-        $params
+        $params,
+        $actor_id
     );
 }
 

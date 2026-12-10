@@ -1,2 +1,3 @@
 /orkestrator-v2/sessions/*
 !/orkestrator-v2/sessions/.gitkeep
+/orkestrator-v2/config.local.php

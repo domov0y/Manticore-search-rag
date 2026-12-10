@@ -6,19 +6,18 @@
 // Тест проверяет чтение скилла, передачу tool.list субагенту,
 // выполнение задания и вызов get_current_date.
 
-include('../lib/session.php');
-include('../config.php');
-include('../lib/http.php');
-include('../lib/llama.php');
-include('../lib/conversation.php');
-include('../lib/agent.php');
-include('../lib/skill.php');
+include(__DIR__ . '/../lib/session.php');
+include(__DIR__ . '/config.php');
+include(__DIR__ . '/../lib/http.php');
+include(__DIR__ . '/../lib/llama.php');
+include(__DIR__ . '/../lib/conversation.php');
+include(__DIR__ . '/../lib/agent.php');
+include(__DIR__ . '/../lib/skill.php');
 
-include('../tools/datetime.php');
-include('../tools/skill.php');
+include(__DIR__ . '/../tools/datetime.php');
+include(__DIR__ . '/../tools/skill.php');
 
 $params = [
-    'api_url' => 'https://api.vsellm.ru/v1/chat/completions',
     'api_key' => openrouter_key,
     'model' => LLAMACPP_MODEL_NAME,
     'temperature' => 0.0,
@@ -55,7 +54,7 @@ $answer = execute_skill([
 echo "Subagent answer:\n" . $answer . "\n";
 
 $normalized_text_found = str_contains($answer, 'Привет, мир! Это тест скилла.');
-$date_found = preg_match('/Дата проверки:\s*Текущая дата:/u', $answer) === 1;
+$date_found = preg_match('/Дата проверки:\s*(Текущая дата:\s*)?\d{2}\.\d{2}\.\d{4}/u', $answer) === 1;
 
 if (!$normalized_text_found) {
     fwrite(STDERR, "FAIL: в ответе не найден ожидаемый очищенный текст\n");

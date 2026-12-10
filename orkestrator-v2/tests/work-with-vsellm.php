@@ -1,6 +1,8 @@
 <?php
-include("../config.php");
-include("../lib/llama.php");
+include(__DIR__ . '/../lib/session.php');
+
+include(__DIR__ . '/config.php');
+include(__DIR__ . '/../lib/llama.php');
 $messages = [
     [
         "role" => "user",
@@ -10,7 +12,7 @@ $messages = [
 
 
 $params=    [
-        'api_url' => 'https://api.vsellm.ru/v1/chat/completions',
+        'api_url' => LLAMACPP_HOST."/v1/chat/completions",
         'api_key' => openrouter_key,
         'model' => LLAMACPP_MODEL_NAME,
         'temperature' => 0.7,

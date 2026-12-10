@@ -59,7 +59,8 @@ $tools['execute_skill'] = [
             ]
         ]
     ],
-    'command' => 'execute_skill'
+    'command' => 'execute_skill',
+    'create_child_actor' => 'y'
 ];
 
 function list_skills(array $params = []): string
@@ -133,8 +134,9 @@ function execute_skill(array $skill_params): string
             $tool_descriptions[] = $tools[$tool_name]['description'];
         }
 
+        $child_actor_id = isset($skill_params['child_actor_id']) ? $skill_params['child_actor_id'] : 0;
         $agent_params = is_array($params ?? null) ? $params : [];
-        $answer = llm_agent($instructions, $request, $tool_descriptions, $agent_params, []);
+        $answer = llm_agent($instructions, $request, $tool_descriptions, $agent_params, [], $child_actor_id);
 
         return is_array($answer) && isset($answer['content'])
             ? $answer['content']

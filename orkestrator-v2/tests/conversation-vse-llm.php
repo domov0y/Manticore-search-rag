@@ -1,9 +1,10 @@
 <?php
-include("../config.php");
-include("../lib/llama.php");
-include("../lib/conversation.php");
+include(__DIR__ . '/../lib/session.php');
+include(__DIR__ . '/config.php');
+include(__DIR__ . '/../lib/llama.php');
+include(__DIR__ . '/../lib/conversation.php');
 
-include("../tools/datetime.php");
+include(__DIR__ . '/../tools/datetime.php');
 $messages = [
     [
         "role" => "user",
@@ -15,7 +16,6 @@ $messages = [
 $my_tools=getTools();
 
 $params=    [
-        'api_url' => 'https://api.vsellm.ru/v1/chat/completions',
         'api_key' => openrouter_key,
         'model' => LLAMACPP_MODEL_NAME,
         'temperature' => 0.7,

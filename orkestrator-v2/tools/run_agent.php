@@ -31,7 +31,8 @@ $tools['run_subagent'] = [
             ]
         ]
     ],
-    'command' => 'runSubagent'
+    'command' => 'runSubagent',
+    'create_child_actor' => 'y'
 ];
 
 function _buildSubagentOverride(array $input, array $spec): array
@@ -78,6 +79,7 @@ function runSubagent($tools_params)
     $system_prompt = isset($tools_params['system_prompt']) ? (string)$tools_params['system_prompt'] : '';
     $request       = isset($tools_params['request'])       ? (string)$tools_params['request']       : '';
     $wantedNames   = isset($tools_params['tools']) && is_array($tools_params['tools'])  ? $tools_params['tools'] : [];
+    $child_actor_id = isset($tools_params['child_actor_id']) ? $tools_params['child_actor_id'] : 0;
 
     if ($request === '') {
         return 'Ошибка: не задана задача субагента (request).';
@@ -103,7 +105,7 @@ function runSubagent($tools_params)
     $agent_params = array_merge($params, $override);
 
     try {
-      $answer= llm_agent($system_prompt, $request, $descriptions, $agent_params, []);
+      $answer= llm_agent($system_prompt, $request, $descriptions, $agent_params, [], $child_actor_id);
       if (!is_array($answer) || !isset($answer['content'])) return "выполнение субагента закончилось ошибкой";
       return $answer['content'];
     }
