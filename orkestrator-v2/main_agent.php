@@ -30,7 +30,13 @@ include("./tools/skill.php");
 //include("../tools/write_file.php");
 
 
-$my_tools=getTools();
+//$my_tools=getTools();
+    
+    $tool_descriptions = [];
+        foreach (MAIN_AGENT_TOOLS as $tool_name) {
+            $tool_descriptions[] = $tools[$tool_name]['description'];
+        }
+
 
 $params=    [
         'api_key' => openrouter_key,
@@ -57,7 +63,7 @@ while (true)
 
   $message=['role' => 'user', 'content' => $user_message];
   log_llm('journal',$message);
-  $answer= llm_agent($system_prompt, $user_message, $my_tools, $params, $history, SESSION_KEY);
+  $answer= llm_agent($system_prompt, $user_message, $tool_descriptions, $params, $history, SESSION_KEY);
   $history[] = $message;
   $message=[ 'content' => $answer['content'], 'role' =>$answer['role']];
   $history[]= $message;
