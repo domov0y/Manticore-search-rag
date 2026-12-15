@@ -27,6 +27,9 @@ define('SKILLS_DIR', __DIR__ . '/skills');
 
 // Конкретный tool.list может только добавить инструменты, но не убрать эти.
 define('SKILL_ALWAYS_AVAILABLE_TOOLS', [ 'summarize_history',  'summarize_tool_calls',]);
+//инструменты доступные  главному циклу
+define('MAIN_AGENT_TOOLS', ['list_skills', 'get_skill_info', 'execute_skill']);
+
 
 define('SESSION_DIR', create_session_directory(requested_session_key()));
 define('SESSION_KEY', basename(SESSION_DIR));
