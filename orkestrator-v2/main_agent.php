@@ -25,6 +25,7 @@ include("./tools/fetch_page.php");
 
 include("./tools/list_directory.php");
 include("./tools/read_file.php");
+include("./tools/artefact.php");
 include("./tools/run_agent.php");
 include("./tools/skill.php");
 //include("../tools/write_file.php");

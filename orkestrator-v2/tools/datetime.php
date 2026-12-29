@@ -8,7 +8,7 @@ $tools['get_current_date']=[
                 'function' => [
                     'name' => 'get_current_date',
                     'description' => 'Возвращает текущую дату',
-                    'parameters' => [ 'type' => 'object', 'properties' => [], 'required' => [] ]
+                    'parameters' => [ 'type' => 'object', 'properties' => (object) [], 'required' => [] ]
                 ]
             ],
 'command'=>'dateTool'
@@ -27,7 +27,7 @@ $tools['get_current_time']=[
                     'description' => 'Возвращает текущее время',
                     'parameters' => [
                         'type' => 'object',
-                        'properties' => [],
+                        'properties' => (object) [],
                         'required' => []
                     ]
                 ]

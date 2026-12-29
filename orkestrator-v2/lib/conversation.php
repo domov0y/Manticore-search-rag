@@ -14,6 +14,22 @@ function log_llm($filename, $data)
 
 function llm_tool_log($tool_name, $tool_args, $tool_answer, $tool_call_id, $started_at, $duration, $message_id = 0, $actor_id = 0)
 {
+    // служебные инструменты чтения журнала/артефактов сами не записываем
+    if (in_array($tool_name, ['get_artefact', 'list_tool_calls'], true)) {
+        return;
+    }
+
+    // полный ответ сохраняем в отдельный артефакт
+    $artefact_dir = SESSION_DIR . DIRECTORY_SEPARATOR . 'artefacts';
+    if (!is_dir($artefact_dir)) {
+        mkdir($artefact_dir, 0775, true);
+    }
+    $artefact_file = $artefact_dir . DIRECTORY_SEPARATOR . md5($tool_call_id) . '.artefact';
+    file_put_contents($artefact_file, $tool_answer, LOCK_EX);
+
+    // в журнал попадает только краткий ответ
+    $tool_answer = mb_substr($tool_answer, 0, 200);
+
     $file = SESSION_DIR . DIRECTORY_SEPARATOR . 'tool_calls.jsonl';
     $dir = dirname($file);
 

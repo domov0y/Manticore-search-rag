@@ -8,7 +8,7 @@ $tools['list_skills'] = [
             'description' => 'Возвращает список доступных скиллов и их краткие описания.',
             'parameters' => [
                 'type' => 'object',
-                'properties' => [],
+                'properties' => (object) [],
                 'required' => []
             ]
         ]

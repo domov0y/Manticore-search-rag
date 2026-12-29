@@ -18,6 +18,7 @@ include(__DIR__ . '/../lib/conversation.php');
 include(__DIR__ . '/../tools/datetime.php');
 include(__DIR__ . '/../tools/searxng_search.php');
 include(__DIR__ . '/../tools/fetch_page.php');
+include(__DIR__ . '/../tools/artefact.php');
 
 $my_tools=getTools();
 
